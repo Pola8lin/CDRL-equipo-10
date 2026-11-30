@@ -1,4 +1,4 @@
-.PHONY: setup verify run
+.PHONY: setup verify run operational-test
 
 setup:
 	@python -c "from pathlib import Path; [Path(p).mkdir(parents=True, exist_ok=True) for p in ['artifacts','evidence','docs','db/migrations','db/seed','src','tests']]"
@@ -11,3 +11,6 @@ verify:
 
 run:
 	@docker compose up
+
+operational-test:
+	@python scripts/operational_test.py
