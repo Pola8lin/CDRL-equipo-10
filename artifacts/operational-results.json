@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "test": "synthetic_postgres_read_load",
+  "run_at_utc": "2026-11-30T04:16:04.386043+00:00",
+  "status": "completed",
+  "parameters": {
+    "synthetic_rows_inserted": 1000,
+    "sampled_read_operations": 100,
+    "page_size": 50,
+    "device_id_tag": "operational-5c82da4c33a24117b523edcd106bf176",
+    "database_host": "localhost",
+    "database_name": "cdrl",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.15"
+  },
+  "metrics": {
+    "operations_attempted": 100,
+    "operations_successful": 100,
+    "operations_failed": 0,
+    "error_rate_percent": 0.0,
+    "throughput_successful_ops_per_second": 661.9702,
+    "latency": {
+      "p50_ms": 0.8865,
+      "p95_ms": 1.5628,
+      "min_ms": 0.4051,
+      "max_ms": 4.2425,
+      "samples": 100
+    },
+    "elapsed_seconds": 0.1511
+  },
+  "limitations": [
+    "Local PostgreSQL with synthetic data; not cloud/production capacity evidence.",
+    "Latency includes query round trip and result fetch, excludes connection creation and initial inserts.",
+    "Throughput denominator includes setup and insertion phase as timed by the script; it is not sustained read-only throughput.",
+    "Cleanup outcome is recorded separately."
+  ],
+  "cleanup": {
+    "synthetic_records_removed": true
+  }
+}
