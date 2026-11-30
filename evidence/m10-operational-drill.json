@@ -1,0 +1,41 @@
+{
+    "assignmentId": "m10-operational-drill",
+    "responsible": "Erick Emmanuel Sánchez Fernández",
+    "integration": {
+        "reproducible_by_third_party": true,
+        "commands": [
+            "make setup",
+            "make verify",
+            "make run"
+        ],
+        "requirements_traced_to_tests": true,
+        "runbook_documented": true,
+        "secrets_in_repo": false
+    },
+    "operational_metrics": {
+        "database_engine": "PostgreSQL 16.15",
+        "pagination_strategy": "KEYSET",
+        "p50_ms": 0.4805,
+        "p95_ms": 0.8246,
+        "sample_size": 100
+    },
+    "tests": {
+        "normal_case": "test_m10_normal_operational_flow",
+        "boundary_cases": [
+            "test_m10_boundary_upper_pagination_and_latency",
+            "test_m10_boundary_recovery_integrity_zero_loss"
+        ],
+        "declared_failure": "test_m10_declared_failure_unauthorized_abuse_blocked"
+    },
+    "limits_acknowledged": [
+        "Métricas p95 obtenidas en entorno local Docker Compose con datos sintéticos.",
+        "Sin aislamiento de instantánea global ante eliminaciones concurrentes.",
+        "Tamaño de página restringido al rango [1, 100]."
+    ],
+    "evidence": [
+        "docs/m10-reporte-runbook.md",
+        "artifacts/pytest-results.xml",
+        "artifacts/m08-benchmark-results.json"
+    ],
+    "status": "verified_and_ready"
+}
