@@ -24,7 +24,7 @@ El Makefile ejecuta Python, Docker Compose, `scripts/db_setup.py` y `scripts/cre
 |---|---|---|---|---|
 | OP-01 | Tercero reproduce | Setup y verificación desde checkout limpio | SHA, comandos, logs, versiones | Pendiente |
 | OP-02 | Servicios integrados | Estado/healthcheck PostgreSQL; revisar DynamoDB y app | `docker compose ps`, logs sanitizados | Pendiente |
-| OP-03 | Carga reproducible | Benchmark aislado con dataset, duración y limpieza | JSON con parámetros y métricas | Pendiente |
+| OP-03 | Carga reproducible | `make operational-test`; 1,000 synthetic rows; 100 reads; page size 50 | `artifacts/operational-results.json` | Ejecutado: 100/100 exitosas; 0 fallos |
 | OP-04 | Fallo controlado | Detener temporalmente un servicio en ventana controlada | Logs, tiempos, estado | Pendiente |
 | OP-05 | Recuperación | Reiniciar servicio y validar conectividad e integridad | Resultado y tiempo | Pendiente |
 | OP-06 | Seguridad | Pruebas de permisos y auditoría, incluidas negativas | XML pytest, resultado M09 | Evidencia previa; repetir |
@@ -83,12 +83,12 @@ Seguir `docs/runbook.md`. No improvisar rollback de migración. Preferir rollbac
 |---|---|---|
 | Reproducción por tercero | Pendiente | |
 | Servicios levantados | Pendiente | |
-| Carga | Pendiente | |
+| Carga | 100 lecturas exitosas; 0 fallos; p95 1.5628 ms; max 4.2425 ms | `artifacts/operational-results.json` |
 | Fallos | Pendiente | |
 | Recuperación | Pendiente | |
 | Seguridad | Pendiente de repetición | |
 | Rollback | Pendiente | |
-| p95 y tasa de error | Pendiente | |
+| p95 y tasa de error | p95=1.5628 ms; error=0% en 100 lecturas | `artifacts/operational-results.json` |
 | Limitaciones | Pendiente de consolidación | |
 
 ## 9. Límites y conclusiones
@@ -115,3 +115,10 @@ make operational-test
 ```
 
 Parámetros opcionales mediante variables de entorno antes de ejecutar: `OP_ROWS` (cantidad de filas sintéticas; predeterminado 1000), `OP_SAMPLES` (lecturas; predeterminado 100), `OP_PAGE_SIZE` (tamaño de resultados; predeterminado 50). Mantener valores moderados. Revisar el JSON y confirmar `cleanup.synthetic_records_removed=true` antes de considerar limpia la prueba. Si cleanup falla, detenerse y revisar el tag `device_id_tag` en el resultado; no ejecutar una eliminación amplia.
+
+
+## Resultados reales de la carga (30 de noviembre de 2026)
+
+Se ejecutó `make operational-test` en Windows 11, Python 3.13.15, PostgreSQL local (Docker), usando 1,000 registros sintéticos, 100 lecturas y tamaño de página 50. Resultado: 100 operaciones exitosas, 0 fallidas, error 0%, p50 0.8865 ms, p95 1.5628 ms, mínimo 0.4051 ms, máximo 4.2425 ms y tiempo registrado 0.1511 s. El script reportó limpieza confirmada. Throughput informado por el script: 661.9702 ops/s; el tiempo denominador incluye la fase de preparación e inserción, por lo que no debe interpretarse como throughput sostenido exclusivo de lectura.
+
+Evidencia: `artifacts/operational-results.json`. Este resultado se limita a la prueba local sintética; no representa una prueba de capacidad en cloud/producción.
