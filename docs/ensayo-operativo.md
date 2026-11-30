@@ -105,3 +105,13 @@ Este ensayo local es una evaluación controlada con datos sintéticos y Docker C
 - Logs sanitizados: ____________________
 - Capturas: ____________________
 - Incidentes/observaciones: ____________________
+
+## 4A. Ejecución del generador de carga implementado
+
+El script `scripts/operational_test.py` genera registros de telemetría sintéticos identificados con UUID, ejecuta lecturas repetidas, calcula métricas y elimina los registros identificados al terminar. La salida se escribe en `artifacts/operational-results.json`. Ejecutar después de `make setup` y con PostgreSQL disponible:
+
+```bash
+make operational-test
+```
+
+Parámetros opcionales mediante variables de entorno antes de ejecutar: `OP_ROWS` (cantidad de filas sintéticas; predeterminado 1000), `OP_SAMPLES` (lecturas; predeterminado 100), `OP_PAGE_SIZE` (tamaño de resultados; predeterminado 50). Mantener valores moderados. Revisar el JSON y confirmar `cleanup.synthetic_records_removed=true` antes de considerar limpia la prueba. Si cleanup falla, detenerse y revisar el tag `device_id_tag` en el resultado; no ejecutar una eliminación amplia.
