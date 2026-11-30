@@ -13,7 +13,7 @@ def summary(vals): return {"p50_ms":pct(vals,50),"p95_ms":pct(vals,95),"min_ms":
 def main():
  tag="operational-"+uuid.uuid4().hex; timings=[]; successes=failures=0; start=time.perf_counter(); stamp=datetime.now(timezone.utc).isoformat(); conn=get_connection(); result={}
  try:
-  with conn.cursor() as cur: cur.execute("INSERT INTO telemetry_reading (device_id,timestamp,metric,value,unit) SELECT %s, now() + n * interval '1 millisecond','temperature',20+(n %% 20),'C' FROM generate_series(1,%s) n",(tag,ROWS))
+  with conn.cursor() as cur: cur.execute("INSERT INTO telemetry_reading (device_id,timestamp,metric,value,unit) SELECT %s, now() + n * interval '1 millisecond','temperature',20+(n %% 20),'°C' FROM generate_series(1,%s) n",(tag,ROWS))
   conn.commit()
   for _ in range(SAMPLES):
    t=time.perf_counter_ns()
